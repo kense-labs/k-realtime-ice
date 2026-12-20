@@ -1,6 +1,6 @@
 namespace realtime_ice;
 import std;
-import .internal.core;
+import .internal.realtime_ice_core;
 
 struct IceChoice {
     ok:          bool = false,
@@ -31,8 +31,8 @@ fn choose_pair(
     if !a_ok && !b_ok {
         return IceChoice { ok: false, rc: 2, .. };
     }
-    let p_a = core::pair_priority(a_local, a_remote, controlling);
-    let p_b = core::pair_priority(b_local, b_remote, controlling);
+    let p_a = realtime_ice_core::pair_priority(a_local, a_remote, controlling);
+    let p_b = realtime_ice_core::pair_priority(b_local, b_remote, controlling);
     if a_ok && !b_ok {
         return IceChoice { ok: true, rc: 0, chosen_pair: 1, priority: p_a };
     }

@@ -1,4 +1,4 @@
-namespace core;
+namespace realtime_ice_core;
 import std;
 
 // RFC 8445 section 5.7.2 pair priority: 2^32*min(G,D) + 2*max(G,D) + (G>D ? 1 : 0)
