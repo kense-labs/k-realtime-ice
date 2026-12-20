@@ -1,6 +1,6 @@
 # k-realtime-ice
 
-K0547 · 候选地址协商 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0547 · 候选地址协商 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 8445 ICE 候选地址对优先级计算与选路：过滤连通性成功对并按控制/受控端公式选择最高优先级对。
 
@@ -11,7 +11,7 @@ RFC 8445 ICE 候选地址对优先级计算与选路：过滤连通性成功对�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_ice;`：
 
 ```sh
-k add kense-labs/k-realtime-ice --version "^0.1.0"
+k add kense-labs/k-realtime-ice --version "^0.1.1"
 k lock
 k audit
 ```
