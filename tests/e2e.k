@@ -17,5 +17,14 @@ fn main() {
     // 03: single succeeded pair selected even if lower priority
     let r3 = realtime_ice::choose_pair(true, 50, 50, false, 900, 900, false);
     assert(r3.ok && r3.chosen_pair == 1);
+    // diagnostic coverage
+    assert(realtime_ice::ice_diagnostic(0) == "ok");
+    assert(realtime_ice::ice_diagnostic(1) == "invalid_candidate_priority");
+    assert(realtime_ice::ice_diagnostic(2) == "no_succeeded_ice_pair");
+    assert(realtime_ice::ice_diagnostic(99) == "unknown_ice_error");
+    assert(realtime_ice::ice_diagnostic(-1) == "unknown_ice_error");
+    // edge coverage
+    let r4 = realtime_ice::choose_pair(false, 900, 900, true, 50, 50, false);
+    assert(r4.ok && r4.chosen_pair == 2);
     print("E2E OK");
 }
