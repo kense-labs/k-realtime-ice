@@ -9,14 +9,14 @@ struct IceChoice {
     priority:    u64  = 0,
 }
 
-fn ice_diagnostic(rc: i64) -> const u8[:] {
+inline fn ice_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_candidate_priority"; }
     if rc == 2 { return "no_succeeded_ice_pair"; }
     return "unknown_ice_error";
 }
 
-fn choose_pair(
+inline fn choose_pair(
     a_ok:        bool,
     a_local:     u64,
     a_remote:    u64,
